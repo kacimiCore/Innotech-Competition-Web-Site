@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotics Day 2026 — InnoTech AI Club</title>
+<meta name="description" content="1ère Compétition de Robotique organisée par le Club InnoTech — FPSB, Sidi Bennour. 19 Mai 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">
+      <img src="Logo.png" alt="InnoTech Logo" id="loader-logo-img">
+      <div class="loader-brand">InnoTech <span>AI Club</span></div>
+    </div>
+    <div class="loader-track-wrap">
+      <svg id="loader-track" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Track path -->
+        <path id="track-path" d="M 20 60 Q 80 20 150 60 Q 220 100 300 60 Q 380 20 450 60 Q 520 100 580 60"
+          fill="none" stroke="rgba(0,255,136,0.25)" stroke-width="4"/>
+        <!-- Track center line -->
+        <path id="track-line" d="M 20 60 Q 80 20 150 60 Q 220 100 300 60 Q 380 20 450 60 Q 520 100 580 60"
+          fill="none" stroke="#00ff88" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.7"/>
+        <!-- Robot group -->
+        <g id="robot-group">
+          <!-- Robot body -->
+          <rect x="-22" y="-13" width="44" height="26" rx="5" fill="#0d1f35" stroke="#00ff88" stroke-width="1.5"/>
+          <!-- Robot top (arduino board) -->
+          <rect x="-16" y="-10" width="32" height="14" rx="3" fill="#00330f" stroke="#00ff8844" stroke-width="1"/>
+          <!-- Sensor front -->
+          <rect x="18" y="-5" width="5" height="10" rx="2" fill="#00ff88"/>
+          <circle cx="21" cy="-4" r="2" fill="#fff" opacity="0.8"/>
+          <circle cx="21" cy="4" r="2" fill="#fff" opacity="0.8"/>
+          <!-- Wheels -->
+          <ellipse cx="-12" cy="13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
+          <ellipse cx="12" cy="13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
+          <ellipse cx="-12" cy="-13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
+          <ellipse cx="12" cy="-13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
+          <!-- Glow under robot -->
+          <ellipse cx="0" cy="0" rx="28" ry="18" fill="rgba(0,255,136,0.06)"/>
+        </g>
+      </svg>
+      <div class="loader-sensor-beam" id="sensor-beam"></div>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
+      <div class="loader-percent" id="loader-percent">0%</div>
+    </div>
+    <div class="loader-label">Initialisation du système...</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <img src="Logo.png" alt="InnoTech" class="nav-logo-img">
+      <span class="logo-text">InnoTech <span class="logo-accent">AI Club</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#club">Notre Club</a></li>
+      <li><a href="#competition">Compétition</a></li>
+      <li><a href="#regles">Règles</a></li>
+      <li><a href="#scoring">Scoring</a></li>
+      <li><a href="#inscription" class="btn-nav">S'inscrire</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="menu">&#9776;</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about">À propos</a>
+    <a href="#club">Notre Club</a>
+    <a href="#competition">Compétition</a>
+    <a href="#regles">Règles</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#inscription">S'inscrire</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <img src="Logo.png" alt="InnoTech AI Club" class="hero-logo">
+    </div>
+    <p class="hero-pre">Club InnoTech AI — FPSB × Université Chouaib Doukkali</p>
+    <h1 class="hero-title">ROBOTICS<br><span class="neon">DAY</span></h1>
+    <p class="hero-sub">1ère Compétition de Robotique — Robot Suiveur de Ligne</p>
+    <div class="hero-meta">
+      <div class="meta-badge"><span class="meta-icon">📅</span><div><strong>19 MAI 2026</strong><small>Année univ. 2025/2026</small></div></div>
+      <div class="meta-badge"><span class="meta-icon">📍</span><div><strong>Complexe Culturel</strong><small>Abdelhak El Kadiri — El Jadida</small></div></div>
+      <div class="meta-badge"><span class="meta-icon">🏆</span><div><strong>Compétition Ouverte</strong><small>Universités marocaines</small></div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#inscription" class="btn-primary">Inscrivez votre équipe</a>
+      <a href="#competition" class="btn-ghost">Découvrir</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">À PROPOS</div>
+    <h2 class="section-title">L'innovation au cœur <span class="neon">de l'université</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Le Club InnoTech de la Faculté Polydisciplinaire de Sidi Bennour (FPSB) à El Jadida, relevant de l'Université Chouaib Doukkali, organise sa <strong>première compétition de robotique</strong> ouverte aux étudiants des établissements universitaires marocains.</p>
+        <p>Cette initiative s'inscrit dans la vision portée par <strong>Sa Majesté le Roi Mohammed VI</strong>, qui place l'entrepreneuriat et l'innovation au cœur du développement national, en stimulant les jeunes à transformer leurs idées en projets concrets et à impact réel.</p>
+        <p>La compétition a pour ambition de <strong>promouvoir les compétences techniques</strong> en électronique embarquée et en programmation, de développer l'esprit d'équipe et la créativité, et de valoriser la culture de l'innovation au sein de l'écosystème universitaire marocain.</p>
+      </div>
+      <div class="about-photo-wrap">
+        <div class="about-photo-frame">
+          <img src="Emssemble.jpg" alt="Membres du Club InnoTech" class="about-photo">
+          <div class="photo-badge">Club InnoTech — FPSB</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num" data-target="1">0</div><div class="stat-label">1ère Édition</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="5">0</div><div class="stat-label">Max membres/équipe</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="360">0</div><div class="stat-label">cm — Piste</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="100">0</div><div class="stat-label">Points max</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUB SECTION -->
+<section id="club">
+  <div class="container">
+    <div class="section-label">NOTRE CLUB</div>
+    <h2 class="section-title">L'équipe <span class="neon">InnoTech</span></h2>
+    <div class="club-grid">
+      <div class="club-photo-wrap">
+        <div class="club-photo-frame">
+          <img src="Team pic.jpg" alt="Équipe InnoTech AI Club" class="club-photo">
+          <div class="club-photo-overlay">
+            <span>Team InnoTech AI Club</span>
+          </div>
+        </div>
+      </div>
+      <div class="club-text">
+        <div class="club-quote">"</div>
+        <p>Fondé au sein de la FPSB, le Club InnoTech réunit des étudiants passionnés de <strong>technologies embarquées, de robotique et d'intelligence artificielle</strong>. Guidé par des valeurs d'excellence, d'entraide et d'innovation, le club œuvre à développer les compétences pratiques de ses membres tout en favorisant leur épanouissement personnel.</p>
+        <div class="club-values">
+          <div class="club-value"><div class="cv-icon">🚀</div><div><strong>Excellence</strong><p>Standards élevés en tout projet</p></div></div>
+          <div class="club-value"><div class="cv-icon">🤝</div><div><strong>Entraide</strong><p>Apprendre et grandir ensemble</p></div></div>
+          <div class="club-value"><div class="cv-icon">💡</div><div><strong>Innovation</strong><p>Transformer les idées en réalité</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITION -->
+<section id="competition">
+  <div class="container">
+    <div class="section-label">COMPÉTITION</div>
+    <h2 class="section-title">Détails de <span class="neon">l'épreuve</span></h2>
+    <div class="cards-row">
+      <div class="info-card">
+        <div class="card-icon">🤖</div>
+        <h3>Catégorie</h3>
+        <p>Robot suiveur de ligne avec <strong>Arduino Uno</strong> uniquement. Aucun autre microcontrôleur autorisé.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">👥</div>
+        <h3>Équipes</h3>
+        <p><strong>3 à 5 membres</strong> par équipe. Un capitaine désigné, représentant officiel auprès des juges.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">⚖️</div>
+        <h3>Contraintes</h3>
+        <p>Poids max <strong>2 kg</strong>. Pas de mécanisme extensible. Châssis sans parties saillantes.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">🎯</div>
+        <h3>Objectif</h3>
+        <p>Parcourir la piste de <strong>360 × 240 cm</strong> en un minimum de temps avec le maximum de points.</p>
+      </div>
+    </div>
+
+    <div class="track-section">
+      <h3 class="track-title">La Piste</h3>
+      <div class="track-visual">
+        <canvas id="trackCanvas" width="540" height="360"></canvas>
+      </div>
+      <div class="tech-tips">
+        <div class="tip"><span class="tip-num">01</span><div><strong>Vitesse Adaptative</strong><p>Rapide en ligne droite, lent dans la zone zigzag.</p></div></div>
+        <div class="tip"><span class="tip-num">02</span><div><strong>Contrôle PID</strong><p>Réglage précis des coefficients pour éviter les oscillations.</p></div></div>
+        <div class="tip"><span class="tip-num">03</span><div><strong>Algorithme de Récupération</strong><p>Recherche en spirale pour retrouver le tracé après une perte.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÈGLES -->
+<section id="regles">
+  <div class="container">
+    <div class="section-label">RÈGLEMENT</div>
+    <h2 class="section-title">Règles & <span class="neon">Conditions</span></h2>
+    <div class="rules-grid">
+      <div class="rule-block">
+        <h3>🏁 Participation</h3>
+        <ul>
+          <li>Ouvert aux étudiants universitaires marocains</li>
+          <li>3 à 5 membres par équipe</li>
+          <li>Un capitaine par équipe</li>
+          <li>Un étudiant = une seule équipe</li>
+        </ul>
+      </div>
+      <div class="rule-block">
+        <h3>⚡ Déroulement</h3>
+        <ul>
+          <li>Trajectoire obligatoire — aucun raccourci</li>
+          <li>Autonomie totale après "Start"</li>
+          <li>Lever la main avant repositionnement</li>
+          <li>Ordre de passage par tirage au sort</li>
+        </ul>
+      </div>
+      <div class="rule-block">
+        <h3>🔧 Technique</h3>
+        <ul>
+          <li>Arduino Uno uniquement</li>
+          <li>Capteurs &amp; drivers autorisés</li>
+          <li>Interdit : ESP32, STM32, Raspberry Pi</li>
+          <li>Interdit : LEGO NXT / EV3</li>
+        </ul>
+      </div>
+      <div class="rule-block">
+        <h3>🚫 Sanctions</h3>
+        <ul>
+          <li>Comportement irrespectueux → élimination</li>
+          <li>Intervention non autorisée → pénalité</li>
+          <li>Matériel endommagé volontairement → points déduits</li>
+          <li>8ème intervention → disqualification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORING -->
+<section id="scoring">
+  <div class="container">
+    <div class="section-label">SCORING</div>
+    <h2 class="section-title">Système de <span class="neon">Points</span></h2>
+    <div class="scoring-layout">
+      <div class="checkpoints">
+        <h3>Checkpoints</h3>
+        <div class="checkpoint-list">
+          <div class="cp"><div class="cp-circle" style="background:#3b82f6"></div><span>Cercle Bleu</span><strong>+30 pts</strong></div>
+          <div class="cp"><div class="cp-circle" style="background:#111;border:2px solid #aaa"></div><span>Cercle Noir</span><strong>+20 pts</strong></div>
+          <div class="cp"><div class="cp-circle" style="background:#22c55e"></div><span>Cercle Vert</span><strong>+20 pts</strong></div>
+          <div class="cp"><div class="cp-circle" style="background:#ef4444"></div><span>Cercle Rouge</span><strong>+15 pts</strong></div>
+          <div class="cp"><div class="cp-circle" style="background:#f97316"></div><span>Cercle Orange</span><strong>+15 pts</strong></div>
+        </div>
+      </div>
+      <div class="penalties">
+        <h3>Interventions</h3>
+        <div class="penalty-table">
+          <div class="pt-row header"><span>Essai</span><span>Pénalité</span></div>
+          <div class="pt-row ok"><span>1 — 2</span><span>Sans pénalité ✓</span></div>
+          <div class="pt-row warn"><span>3</span><span>−5 points</span></div>
+          <div class="pt-row bad"><span>4 — 7</span><span>−10 pts chacun</span></div>
+          <div class="pt-row elim"><span>8ème</span><span>⛔ Disqualifié</span></div>
+        </div>
+      </div>
+      <div class="victory">
+        <h3>Critères de Victoire</h3>
+        <div class="victory-case">
+          <div class="vc-label">Cas A — Robot à l'arrivée</div>
+          <p>🥇 Moins de temps → 🥈 Plus de points</p>
+        </div>
+        <div class="victory-case">
+          <div class="vc-label">Cas B — Aucun robot à l'arrivée</div>
+          <p>🥇 Plus de points → 🥈 Plus rapide à son dernier checkpoint</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTION -->
+<section id="inscription">
+  <div class="container">
+    <div class="insc-card">
+      <div class="insc-glow"></div>
+      <div class="section-label">INSCRIPTIONS</div>
+      <h2 class="section-title">Prêt à relever le <span class="neon">défi ?</span></h2>
+      <p class="insc-desc">Rejoignez la 1ère compétition de robotique du Club InnoTech. Places limitées — inscrivez votre équipe dès maintenant !</p>
+      <div class="insc-info">
+        <div class="insc-detail"><strong>📅</strong> 19 Mai 2026</div>
+        <div class="insc-detail"><strong>📍</strong> Complexe Culturel Abdelhak El Kadiri, El Jadida</div>
+        <div class="insc-detail"><strong>👥</strong> Équipes de 3 à 5 membres</div>
+      </div>
+      <a href="#" class="btn-primary btn-large" id="register-btn">📋 Formulaire d'inscription</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="Logo.png" alt="InnoTech" class="footer-logo-img">
+        <span>InnoTech <span class="logo-accent">AI Club</span></span>
+      </div>
+      <p>Faculté Polydisciplinaire de Sidi Bennour — Université Chouaib Doukkali</p>
+      <p class="footer-copy">© 2026 Club InnoTech. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
