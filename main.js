@@ -52,20 +52,38 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   iDraw();
 
-  // Bloquer le scroll pendant l'intro
+  // ── Lock scroll iOS Safari (position:fixed trick) ──────────
+  let scrollY = window.scrollY || 0;
+  document.body.style.position = 'fixed';
+  document.body.style.top      = -scrollY + 'px';
+  document.body.style.left     = '0';
+  document.body.style.right    = '0';
   document.body.style.overflow = 'hidden';
 
-  // ── Fonction de sortie ─────────────────────────────────────
   function exitSplash() {
     cancelAnimationFrame(iRaf);
     splash.classList.add('exit');
     setTimeout(() => {
       splash.classList.add('gone');
-      document.body.style.overflow = ''; // débloquer le scroll
-      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // 1. Restaurer body AVANT scroll (iOS Safari)
+      document.body.style.position = '';
+      document.body.style.top      = '';
+      document.body.style.left     = '';
+      document.body.style.right    = '';
+      document.body.style.overflow = '';
+
+      // 2. Forcer haut de page — double rAF pour laisser le browser paint
+      window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      initScrollRobot();
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, 0);
+          initScrollRobot();
+        });
+      });
     }, 720);
   }
 
