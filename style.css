@@ -73,6 +73,36 @@ section{padding:100px 0}
 .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2}
 .hero-scroll span{display:block;width:2px;height:50px;background:linear-gradient(to bottom,var(--green),transparent);margin:0 auto;animation:scrollPulse 1.5s infinite}
 
+/* ── Institutional logos bar ── */
+.hero-logos-bar{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  margin-top:48px;
+  background:rgba(4,10,15,0.55);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px 32px;
+  max-width:680px;
+  margin-left:auto;margin-right:auto;
+}
+.hl-item{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  flex:1;padding:0 20px;
+}
+.hl-item span{
+  font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text-dim);text-align:center;line-height:1.5;
+}
+.hl-logo{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,255,136,0.3));transition:transform .3s}
+.hl-logo:hover{transform:scale(1.1)}
+.hl-logo-lg{width:80px;height:80px}
+.hl-center span{color:var(--text);font-weight:600}
+.hl-sep{width:1px;height:64px;background:var(--border);flex-shrink:0}
+@media(max-width:600px){
+  .hero-logos-bar{flex-direction:column;gap:16px;padding:20px}
+  .hl-sep{width:80px;height:1px}
+}
+
 /* ============================
    ABOUT
    ============================ */
