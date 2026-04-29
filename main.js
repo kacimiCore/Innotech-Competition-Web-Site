@@ -1,48 +1,7 @@
-// ============================================================
-//  LOADER — Robot follows line, then morphs into scroll robot
-// ============================================================
-(function () {
-  const loader   = document.getElementById('loader');
-  const progress = document.getElementById('loader-progress');
-  const percent  = document.getElementById('loader-percent');
-  const robotGrp = document.getElementById('robot-group');
-  const path     = document.getElementById('track-path');
+// Démarrage direct — pas de loader
+window.addEventListener('DOMContentLoaded', () => initScrollRobot());
 
-  document.body.classList.add('loading');
 
-  const totalLen = path.getTotalLength();
-  let pct = 0;
-
-  function animateRobot() {
-    pct += 0.5;
-    if (pct > 100) pct = 100;
-
-    progress.style.width = pct + '%';
-    percent.textContent  = Math.floor(pct) + '%';
-
-    const pt     = path.getPointAtLength((pct / 100) * totalLen);
-    const ptAhd  = path.getPointAtLength(Math.min((pct / 100) * totalLen + 5, totalLen));
-    const angle  = Math.atan2(ptAhd.y - pt.y, ptAhd.x - pt.x) * (180 / Math.PI);
-    robotGrp.setAttribute('transform', `translate(${pt.x},${pt.y}) rotate(${angle})`);
-
-    if (pct < 100) {
-      requestAnimationFrame(animateRobot);
-    } else {
-      // ── Loader complète : morphing vers scroll-robot ──
-      setTimeout(() => {
-        loader.style.transition = 'opacity .5s ease, transform .5s ease';
-        loader.style.opacity    = '0';
-        loader.style.transform  = 'scale(0.92)';
-        setTimeout(() => {
-          loader.style.display = 'none';
-          document.body.classList.remove('loading');
-          initScrollRobot(); // démarrer le robot de scroll
-        }, 500);
-      }, 300);
-    }
-  }
-  requestAnimationFrame(animateRobot);
-})();
 
 
 // ============================================================
@@ -373,60 +332,125 @@ mobileMenu.querySelectorAll('a').forEach(a =>
     ctx.fillStyle = '#0a1828';
     ctx.fillRect(0, 0, W, H);
 
+    // Grid
     ctx.strokeStyle = 'rgba(0,255,136,0.06)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (let x = 0; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
 
+    ctx.lineCap  = 'round';
+    ctx.lineJoin = 'round';
     ctx.strokeStyle = '#00ff88';
-    ctx.lineWidth = 3;
+    ctx.lineWidth   = 3;
     ctx.shadowColor = '#00ff88';
+    ctx.shadowBlur  = 12;
+
+    // Helper to stroke then reset shadow
+    function stroke() { ctx.stroke(); ctx.shadowBlur = 0; }
+
+    // ── 1. Right corridor (vertical) ──────────────────────
+    ctx.beginPath(); ctx.moveTo(510,18); ctx.lineTo(510,345); stroke();
+
+    // ── 2. Top horizontal FINISH → outer-left ─────────────
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(510,18); ctx.lineTo(22,18); stroke();
+
+    // ── 3. Outer-left column (with Red CP + Diamond) ──────
     ctx.shadowBlur = 12;
     ctx.beginPath();
-    ctx.moveTo(60, H - 60);
-    ctx.lineTo(60, 120);
-    ctx.bezierCurveTo(60, 60, 120, 40, 180, 40);
-    ctx.lineTo(W - 100, 40);
-    ctx.bezierCurveTo(W - 40, 40, W - 40, 100, W - 40, 140);
-    ctx.lineTo(W - 40, H / 2);
-    ctx.bezierCurveTo(W - 40, H / 2 + 60, W - 100, H / 2 + 80, W - 160, H / 2 + 60);
-    ctx.lineTo(200, H / 2 + 30);
-    ctx.bezierCurveTo(140, H / 2 + 20, 120, H / 2 + 60, 140, H / 2 + 100);
-    ctx.lineTo(140, H - 60);
-    ctx.bezierCurveTo(140, H - 20, 200, H - 20, 240, H - 60);
-    ctx.lineTo(W - 80, H - 60);
-    ctx.shadowBlur = 0;
-    ctx.stroke();
+    ctx.moveTo(22,18);
+    ctx.lineTo(22,95);   // Red CP
+    ctx.lineTo(22,175);  // Diamond
+    ctx.bezierCurveTo(22,315,32,330,55,330);
+    stroke();
 
+    // ── 4. Finger 1  (x=75 up, x=110 down) ───────────────
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(55,330); ctx.lineTo(75,330); ctx.lineTo(75,18); stroke();
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(110,18); ctx.lineTo(110,330);
+    ctx.bezierCurveTo(110,342,128,342,145,330); stroke();
+
+    // ── 5. Finger 2  (x=145 up, x=185 down) ─────────────
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(145,330); ctx.lineTo(145,18); stroke();
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(185,18); ctx.lineTo(185,330);
+    ctx.bezierCurveTo(185,342,203,342,220,330); stroke();
+
+    // ── 6. Finger 3  (x=220 up, x=258 down) ─────────────
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(220,330); ctx.lineTo(220,18); stroke();
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(258,18); ctx.lineTo(258,330);
+    ctx.bezierCurveTo(258,342,275,342,292,330); stroke();
+
+    // ── 7. Short finger 4 (x=292 diagonal → Green CP → START line) ──
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(292,330);
+    ctx.bezierCurveTo(292,268,310,222,320,202);   // bottom of finger → Green CP
+    stroke();
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(320,202);
+    ctx.bezierCurveTo(345,202,375,198,405,198);
+    ctx.lineTo(510,198);   // → START on right corridor
+    stroke();
+
+    // ── 8. Short upper finger (x=330 → Blue CP → hook → START line) ─
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(330,18);
+    ctx.lineTo(330,106);   // down to Blue CP
+    ctx.bezierCurveTo(330,118,346,120,360,118);
+    ctx.lineTo(400,118);
+    ctx.bezierCurveTo(428,118,432,138,432,158);
+    ctx.lineTo(432,198);   // meets the horizontal to START
+    stroke();
+
+    // ── Labels ────────────────────────────────────────────
+    ctx.font = 'bold 10px Orbitron, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#000';
+    ctx.fillRect(514,8,48,18);
     ctx.fillStyle = '#00ff88';
-    ctx.font = 'bold 12px Orbitron, monospace';
-    ctx.fillText('START', 55, H - 30);
-    ctx.fillStyle = '#fff';
-    ctx.fillText('FINISH', W - 100, H - 30);
+    ctx.fillText('FINISH', 538,22);
 
+    ctx.fillStyle = '#000';
+    ctx.fillRect(514,187,44,18);
+    ctx.fillStyle = '#fff';
+    ctx.fillText('START', 536,200);
+
+    // ── Checkpoints ───────────────────────────────────────
     const cps = [
-      { x: 180, y: 40, color: '#111', stroke: '#aaa', pts: '+20' },
-      { x: W - 40, y: H / 2, color: '#22c55e', stroke: '#22c55e', pts: '+20' },
-      { x: W - 160, y: H / 2 + 60, color: '#ef4444', stroke: '#ef4444', pts: '+15' },
-      { x: 140, y: H - 60, color: '#3b82f6', stroke: '#3b82f6', pts: '+30' },
-      { x: W - 80, y: H - 60, color: '#f97316', stroke: '#f97316', pts: '+15' },
+      { x:460, y:18,  r:13, color:'#f97316', stroke:'#f97316', label:'+15' }, // Orange
+      { x:360, y:118, r:13, color:'#3b82f6', stroke:'#3b82f6', label:'+20' }, // Blue
+      { x:320, y:202, r:13, color:'#22c55e', stroke:'#22c55e', label:'+20' }, // Green
+      { x:22,  y:95,  r:13, color:'#ef4444', stroke:'#ef4444', label:'+15' }, // Red
+      { x:510, y:295, r:13, color:'#111',    stroke:'#888',    label:'+30' }, // Black circle
     ];
     cps.forEach(cp => {
       ctx.beginPath();
-      ctx.arc(cp.x, cp.y, 14, 0, Math.PI * 2);
-      ctx.fillStyle   = cp.color;
-      ctx.strokeStyle = cp.stroke;
-      ctx.lineWidth   = 2;
-      ctx.shadowColor = cp.stroke;
-      ctx.shadowBlur  = 10;
-      ctx.fill();
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle  = '#fff';
-      ctx.font       = 'bold 9px Inter, sans-serif';
-      ctx.textAlign  = 'center';
-      ctx.fillText(cp.pts, cp.x, cp.y + 3);
+      ctx.arc(cp.x, cp.y, cp.r, 0, Math.PI*2);
+      ctx.fillStyle = cp.color; ctx.strokeStyle = cp.stroke;
+      ctx.lineWidth = 2; ctx.shadowColor = cp.stroke; ctx.shadowBlur = 10;
+      ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 8px Inter, sans-serif';
+      ctx.fillText(cp.label, cp.x, cp.y+3);
     });
+
+    // ── Diamond (outer-left, mid) ─────────────────────────
+    ctx.save();
+    ctx.translate(22,178); ctx.rotate(Math.PI/4);
+    ctx.beginPath(); ctx.rect(-9,-9,18,18);
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#888'; ctx.lineWidth=2;
+    ctx.shadowColor='#aaa'; ctx.shadowBlur=6;
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+    ctx.shadowBlur=0;
+
     ctx.textAlign = 'left';
   }
   drawTrack();

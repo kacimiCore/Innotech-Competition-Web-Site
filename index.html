@@ -11,49 +11,7 @@
 </head>
 <body>
 
-<!-- ===== LOADER ===== -->
-<div id="loader">
-  <div class="loader-inner">
-    <div class="loader-logo">
-      <img src="Logo.png" alt="InnoTech Logo" id="loader-logo-img">
-      <div class="loader-brand">InnoTech <span>AI Club</span></div>
-    </div>
-    <div class="loader-track-wrap">
-      <svg id="loader-track" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
-        <!-- Track path -->
-        <path id="track-path" d="M 20 60 Q 80 20 150 60 Q 220 100 300 60 Q 380 20 450 60 Q 520 100 580 60"
-          fill="none" stroke="rgba(0,255,136,0.25)" stroke-width="4"/>
-        <!-- Track center line -->
-        <path id="track-line" d="M 20 60 Q 80 20 150 60 Q 220 100 300 60 Q 380 20 450 60 Q 520 100 580 60"
-          fill="none" stroke="#00ff88" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.7"/>
-        <!-- Robot group -->
-        <g id="robot-group">
-          <!-- Robot body -->
-          <rect x="-22" y="-13" width="44" height="26" rx="5" fill="#0d1f35" stroke="#00ff88" stroke-width="1.5"/>
-          <!-- Robot top (arduino board) -->
-          <rect x="-16" y="-10" width="32" height="14" rx="3" fill="#00330f" stroke="#00ff8844" stroke-width="1"/>
-          <!-- Sensor front -->
-          <rect x="18" y="-5" width="5" height="10" rx="2" fill="#00ff88"/>
-          <circle cx="21" cy="-4" r="2" fill="#fff" opacity="0.8"/>
-          <circle cx="21" cy="4" r="2" fill="#fff" opacity="0.8"/>
-          <!-- Wheels -->
-          <ellipse cx="-12" cy="13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
-          <ellipse cx="12" cy="13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
-          <ellipse cx="-12" cy="-13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
-          <ellipse cx="12" cy="-13" rx="5" ry="3" fill="#111" stroke="#00ff8866" stroke-width="1"/>
-          <!-- Glow under robot -->
-          <ellipse cx="0" cy="0" rx="28" ry="18" fill="rgba(0,255,136,0.06)"/>
-        </g>
-      </svg>
-      <div class="loader-sensor-beam" id="sensor-beam"></div>
-    </div>
-    <div class="loader-bar-wrap">
-      <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
-      <div class="loader-percent" id="loader-percent">0%</div>
-    </div>
-    <div class="loader-label">Initialisation du système...</div>
-  </div>
-</div>
+
 
 <!-- NAV -->
 <nav id="navbar">
@@ -66,8 +24,6 @@
       <li><a href="#about">À propos</a></li>
       <li><a href="#club">Notre Club</a></li>
       <li><a href="#competition">Compétition</a></li>
-      <li><a href="#regles">Règles</a></li>
-      <li><a href="#scoring">Scoring</a></li>
       <li><a href="#inscription" class="btn-nav">S'inscrire</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="menu">&#9776;</button>
@@ -76,8 +32,6 @@
     <a href="#about">À propos</a>
     <a href="#club">Notre Club</a>
     <a href="#competition">Compétition</a>
-    <a href="#regles">Règles</a>
-    <a href="#scoring">Scoring</a>
     <a href="#inscription">S'inscrire</a>
   </div>
 </nav>
@@ -201,92 +155,7 @@
   </div>
 </section>
 
-<!-- RÈGLES -->
-<section id="regles">
-  <div class="container">
-    <div class="section-label">RÈGLEMENT</div>
-    <h2 class="section-title">Règles & <span class="neon">Conditions</span></h2>
-    <div class="rules-grid">
-      <div class="rule-block">
-        <h3>🏁 Participation</h3>
-        <ul>
-          <li>Ouvert aux étudiants universitaires marocains</li>
-          <li>3 à 5 membres par équipe</li>
-          <li>Un capitaine par équipe</li>
-          <li>Un étudiant = une seule équipe</li>
-        </ul>
-      </div>
-      <div class="rule-block">
-        <h3>⚡ Déroulement</h3>
-        <ul>
-          <li>Trajectoire obligatoire — aucun raccourci</li>
-          <li>Autonomie totale après "Start"</li>
-          <li>Lever la main avant repositionnement</li>
-          <li>Ordre de passage par tirage au sort</li>
-        </ul>
-      </div>
-      <div class="rule-block">
-        <h3>🔧 Technique</h3>
-        <ul>
-          <li>Arduino Uno uniquement</li>
-          <li>Capteurs &amp; drivers autorisés</li>
-          <li>Interdit : ESP32, STM32, Raspberry Pi</li>
-          <li>Interdit : LEGO NXT / EV3</li>
-        </ul>
-      </div>
-      <div class="rule-block">
-        <h3>🚫 Sanctions</h3>
-        <ul>
-          <li>Comportement irrespectueux → élimination</li>
-          <li>Intervention non autorisée → pénalité</li>
-          <li>Matériel endommagé volontairement → points déduits</li>
-          <li>8ème intervention → disqualification</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- SCORING -->
-<section id="scoring">
-  <div class="container">
-    <div class="section-label">SCORING</div>
-    <h2 class="section-title">Système de <span class="neon">Points</span></h2>
-    <div class="scoring-layout">
-      <div class="checkpoints">
-        <h3>Checkpoints</h3>
-        <div class="checkpoint-list">
-          <div class="cp"><div class="cp-circle" style="background:#3b82f6"></div><span>Cercle Bleu</span><strong>+30 pts</strong></div>
-          <div class="cp"><div class="cp-circle" style="background:#111;border:2px solid #aaa"></div><span>Cercle Noir</span><strong>+20 pts</strong></div>
-          <div class="cp"><div class="cp-circle" style="background:#22c55e"></div><span>Cercle Vert</span><strong>+20 pts</strong></div>
-          <div class="cp"><div class="cp-circle" style="background:#ef4444"></div><span>Cercle Rouge</span><strong>+15 pts</strong></div>
-          <div class="cp"><div class="cp-circle" style="background:#f97316"></div><span>Cercle Orange</span><strong>+15 pts</strong></div>
-        </div>
-      </div>
-      <div class="penalties">
-        <h3>Interventions</h3>
-        <div class="penalty-table">
-          <div class="pt-row header"><span>Essai</span><span>Pénalité</span></div>
-          <div class="pt-row ok"><span>1 — 2</span><span>Sans pénalité ✓</span></div>
-          <div class="pt-row warn"><span>3</span><span>−5 points</span></div>
-          <div class="pt-row bad"><span>4 — 7</span><span>−10 pts chacun</span></div>
-          <div class="pt-row elim"><span>8ème</span><span>⛔ Disqualifié</span></div>
-        </div>
-      </div>
-      <div class="victory">
-        <h3>Critères de Victoire</h3>
-        <div class="victory-case">
-          <div class="vc-label">Cas A — Robot à l'arrivée</div>
-          <p>🥇 Moins de temps → 🥈 Plus de points</p>
-        </div>
-        <div class="victory-case">
-          <div class="vc-label">Cas B — Aucun robot à l'arrivée</div>
-          <p>🥇 Plus de points → 🥈 Plus rapide à son dernier checkpoint</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- INSCRIPTION -->
 <section id="inscription">
