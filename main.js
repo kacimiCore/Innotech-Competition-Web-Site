@@ -1,7 +1,92 @@
-// Démarrage direct — pas de loader
-window.addEventListener('DOMContentLoaded', () => initScrollRobot());
+// ============================================================
+//  INTRO SPLASH — Séquence d'animation d'entrée
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
 
+  const splash   = document.getElementById('intro-splash');
+  const iLogos   = document.querySelector('.intro-logos');
+  const ilLeft   = document.getElementById('il-left');
+  const ilCenter = document.getElementById('il-center');
+  const ilRight  = document.getElementById('il-right');
+  const iLine    = document.getElementById('intro-line');
+  const iTitleW  = document.getElementById('intro-title-wrap');
+  const iw1      = document.getElementById('iw1');
+  const iw2      = document.getElementById('iw2');
+  const iEnter   = document.getElementById('intro-enter');
+  const iCanvas  = document.getElementById('intro-particles');
 
+  // ── Particules dans le splash ──────────────────────────────
+  const ictx = iCanvas.getContext('2d');
+  let IW, IH;
+  const ipts = [];
+  function iResize() {
+    IW = iCanvas.width  = window.innerWidth;
+    IH = iCanvas.height = window.innerHeight;
+  }
+  iResize();
+  window.addEventListener('resize', iResize);
+  for (let i = 0; i < 55; i++) {
+    ipts.push({
+      x: Math.random() * IW, y: Math.random() * IH,
+      vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4,
+      r: Math.random()*2.5+1, o:Math.random()*.4+.15
+    });
+  }
+  let iRaf;
+  function iDraw() {
+    ictx.clearRect(0,0,IW,IH);
+    for (let i=0;i<ipts.length;i++) for (let j=i+1;j<ipts.length;j++) {
+      const dx=ipts[i].x-ipts[j].x, dy=ipts[i].y-ipts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){ictx.beginPath();ictx.moveTo(ipts[i].x,ipts[i].y);ictx.lineTo(ipts[j].x,ipts[j].y);ictx.strokeStyle=`rgba(0,255,136,${.12*(1-d/140)})`;ictx.lineWidth=1;ictx.stroke();}
+    }
+    ipts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=IW;if(p.x>IW)p.x=0;if(p.y<0)p.y=IH;if(p.y>IH)p.y=0;
+      const g=ictx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);
+      g.addColorStop(0,`rgba(0,255,136,${p.o})`);g.addColorStop(1,'rgba(0,255,136,0)');
+      ictx.beginPath();ictx.arc(p.x,p.y,p.r*3,0,Math.PI*2);ictx.fillStyle=g;ictx.fill();
+      ictx.beginPath();ictx.arc(p.x,p.y,p.r,0,Math.PI*2);ictx.fillStyle=`rgba(0,255,136,${p.o+.2})`;ictx.fill();
+    });
+    iRaf = requestAnimationFrame(iDraw);
+  }
+  iDraw();
+
+  // ── Fonction de sortie ─────────────────────────────────────
+  function exitSplash() {
+    cancelAnimationFrame(iRaf);
+    splash.classList.add('exit');
+    setTimeout(() => {
+      splash.classList.add('gone');
+      initScrollRobot();
+    }, 720);
+  }
+
+  // ── Séquence temporelle ────────────────────────────────────
+  // t=300ms  : logos apparaissent (staggered)
+  setTimeout(() => { iLogos.classList.add('show'); }, 300);
+  setTimeout(() => { ilLeft.classList.add('show');   }, 400);
+  setTimeout(() => { ilCenter.classList.add('show'); }, 600);
+  setTimeout(() => { ilRight.classList.add('show');  }, 800);
+
+  // t=1100ms : ligne divider se déploie
+  setTimeout(() => { iLine.classList.add('show'); }, 1100);
+
+  // t=1500ms : titre apparaît
+  setTimeout(() => { iTitleW.classList.add('show'); }, 1500);
+  setTimeout(() => { iw1.classList.add('show'); }, 1650);
+  setTimeout(() => { iw2.classList.add('show'); }, 1900);
+
+  // t=2400ms : bouton ENTRER apparaît
+  setTimeout(() => { iEnter.classList.add('show'); }, 2400);
+
+  // Auto-dismiss après 5.5s
+  let autoTimer = setTimeout(exitSplash, 5500);
+
+  // Clic sur ENTRER ou n'importe où sur le splash
+  iEnter.addEventListener('click', () => { clearTimeout(autoTimer); exitSplash(); });
+  splash.addEventListener('click', () => { clearTimeout(autoTimer); exitSplash(); });
+});
 
 
 // ============================================================
