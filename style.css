@@ -443,27 +443,125 @@ section{padding:100px 0}
 .reveal.visible{opacity:1;transform:none}
 
 /* ============================
-   RESPONSIVE
+   RESPONSIVE — MOBILE OPTIMISÉ
    ============================ */
+
+/* ── Tablet large ── */
 @media(max-width:1024px){
   .about-stats{grid-template-columns:repeat(2,1fr)}
-  .scoring-layout{grid-template-columns:1fr}
   .club-grid{grid-template-columns:1fr}
   .club-photo{height:300px}
 }
+
+/* ── Tablet ── */
 @media(max-width:900px){
   .about-grid{grid-template-columns:1fr}
   .cards-row{grid-template-columns:1fr 1fr}
-  .rules-grid{grid-template-columns:1fr}
   .nav-links{display:none}
   .burger{display:block}
-  .track-section{grid-template-columns:1fr;padding:28px}
+
+  /* Nav */
+  .nav-inner{padding:0 16px}
+  .logo-text{font-size:.9rem}
+
+  /* Hero logos 3 en ligne réduit */
+  .hero-logo{width:100px;height:100px}
+  .hero-logo-wrap{gap:20px}
+
+  /* About map header stack */
+  .about-map-header{flex-wrap:wrap;gap:12px}
+  .map-btn{width:100%;text-align:center}
 }
-@media(max-width:600px){
-  .cards-row{grid-template-columns:1fr}
+
+/* ── Mobile ── */
+@media(max-width:768px){
+  section{padding:64px 0}
+  .container{padding:0 16px}
+
+  /* Intro splash */
+  .intro-logos{gap:14px;padding:0 12px}
+  .intro-logo-item img{width:68px;height:68px}
+  .intro-logo-center img{width:84px;height:84px}
+  .intro-logo-item span{font-size:.6rem;letter-spacing:1px}
+  .intro-title{font-size:clamp(2.8rem,14vw,5rem);gap:.2em}
+  .intro-title-sub{font-size:.6rem;letter-spacing:3px}
+  .intro-title-date{font-size:.75rem;letter-spacing:4px}
+
+  /* Navbar */
+  #navbar{padding:10px 0}
+  .nav-logo-img{width:32px;height:32px}
+  .logo-text{font-size:.85rem}
+
+  /* Hero */
+  .hero-logo-wrap{gap:12px;flex-wrap:wrap;justify-content:center}
+  .hero-logo{width:80px;height:80px}
+  .hero-pre{font-size:.7rem;letter-spacing:1.5px}
+  .hero-title{font-size:clamp(3rem,15vw,5.5rem);letter-spacing:-1px}
+  .hero-sub{font-size:.9rem;margin:14px 0 24px}
+  .hero-meta{flex-direction:column;align-items:center;gap:10px}
+  .meta-badge{padding:10px 16px;font-size:.82rem}
+  .hero-cta{flex-direction:column;align-items:center;gap:10px}
+  .btn-primary,.btn-ghost{width:100%;max-width:320px;text-align:center;padding:13px 24px}
+
+  /* About */
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .about-photo{height:260px}
+  .about-stats{grid-template-columns:1fr 1fr;gap:12px}
+  .stat-num{font-size:2rem}
+  .about-map-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .map-btn{align-self:stretch;text-align:center}
+
+  /* Club */
+  .club-grid{grid-template-columns:1fr;gap:32px}
+  .club-photo{height:260px}
+  .club-quote{font-size:4rem}
+  .club-values{gap:12px}
+
+  /* Competition */
+  .cards-row{grid-template-columns:1fr;gap:14px}
+  .info-card{padding:22px 18px}
+
+  /* Inscription */
+  .insc-card{padding:32px 16px}
+  .insc-info{flex-direction:column;align-items:center;gap:10px}
+  .insc-detail{width:100%;max-width:320px;text-align:center}
+  .insc-actions{flex-direction:column;align-items:center;gap:12px}
+  .insc-actions a{width:100%;max-width:320px;text-align:center;font-size:.95rem;padding:14px 20px}
+
+  /* Section titles */
+  .section-title{font-size:clamp(1.5rem,6vw,2.2rem);margin-bottom:32px}
+
+  /* Scroll robot caché */
+  #scroll-robot-wrap{display:none}
+
+  /* Footer */
+  .footer-logo{font-size:1.1rem}
+  #footer p{font-size:.82rem}
+}
+
+/* ── Small mobile ── */
+@media(max-width:480px){
+  /* Intro */
+  .intro-logos{gap:8px}
+  .intro-logo-item img{width:56px;height:56px}
+  .intro-logo-center img{width:70px;height:70px}
+  .intro-logo-item span{display:none} /* hide labels on tiny screens */
+  .intro-enter{bottom:24px}
+
+  /* Hero */
+  .hero-logo{width:64px;height:64px}
+  .hero-logo-wrap{gap:8px}
+  .hero-title{font-size:clamp(2.4rem,16vw,4rem)}
+  .meta-badge strong{font-size:.85rem}
+  .meta-badge small{font-size:.68rem}
+
+  /* Cards */
   .about-stats{grid-template-columns:1fr 1fr}
-  .hero-meta{flex-direction:column;align-items:center}
-  .insc-card{padding:36px 20px}
-  section{padding:70px 0}
-  .hero-logo{width:90px;height:90px}
+  .stat-num{font-size:1.8rem}
+  .stat-card{padding:20px 14px}
+
+  /* About map iframe height */
+  .about-map-frame iframe{height:260px}
+
+  section{padding:50px 0}
 }
