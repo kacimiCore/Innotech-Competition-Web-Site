@@ -488,7 +488,7 @@ section{padding:100px 0}
   .intro-logo-item img{width:68px;height:68px}
   .intro-logo-center img{width:84px;height:84px}
   .intro-logo-item span{font-size:.6rem;letter-spacing:1px}
-  .intro-title{font-size:clamp(2.2rem,11vw,4rem);gap:.15em;letter-spacing:0px}
+  .intro-title{font-size:clamp(2.2rem,11vw,4rem);gap:.15em;letter-spacing:0px;justify-content:center;text-align:center}
   .intro-title-sub{font-size:.58rem;letter-spacing:2px}
   .intro-title-date{font-size:.7rem;letter-spacing:3px}
 
@@ -551,7 +551,7 @@ section{padding:100px 0}
   .intro-logo-item img{width:56px;height:56px}
   .intro-logo-center img{width:70px;height:70px}
   .intro-logo-item span{display:none}
-  .intro-title{font-size:clamp(1.9rem,12vw,3.2rem);flex-direction:column;gap:0;letter-spacing:0}
+  .intro-title{font-size:clamp(1.9rem,12vw,3.2rem);flex-direction:column;gap:0;letter-spacing:0;align-items:center;text-align:center}
   .intro-title-sub{font-size:.55rem;letter-spacing:1.5px}
   .intro-title-date{font-size:.65rem;letter-spacing:2px}
   .intro-enter{bottom:24px}
