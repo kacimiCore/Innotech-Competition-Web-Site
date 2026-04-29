@@ -52,12 +52,19 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   iDraw();
 
+  // Bloquer le scroll pendant l'intro
+  document.body.style.overflow = 'hidden';
+
   // ── Fonction de sortie ─────────────────────────────────────
   function exitSplash() {
     cancelAnimationFrame(iRaf);
     splash.classList.add('exit');
     setTimeout(() => {
       splash.classList.add('gone');
+      document.body.style.overflow = ''; // débloquer le scroll
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       initScrollRobot();
     }, 720);
   }
