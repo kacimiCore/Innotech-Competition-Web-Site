@@ -1,194 +1,264 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Robotics Day 2026 — InnoTech AI Club</title>
-<meta name="description" content="1ère Compétition de Robotique organisée par le Club InnoTech — FPSB, Sidi Bennour. 19 Mai 2026.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Robotics Day 2026 — Innotech&amp;AI</title>
+  <meta name="description"
+    content="1ère Compétition de Robotique organisée par le Innotech&amp;AI — Faculté Polydisciplinaire de Sidi Bennour. 19 Mai 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 
 
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <div class="logo">
-      <img src="Logo.png" alt="InnoTech" class="nav-logo-img">
-      <span class="logo-text">InnoTech <span class="logo-accent">AI Club</span></span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#club">Notre Club</a></li>
-      <li><a href="#competition">Compétition</a></li>
-      <li><a href="#inscription" class="btn-nav">S'inscrire</a></li>
-    </ul>
-    <button class="burger" id="burger" aria-label="menu">&#9776;</button>
-  </div>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#about">À propos</a>
-    <a href="#club">Notre Club</a>
-    <a href="#competition">Compétition</a>
-    <a href="#inscription">S'inscrire</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <canvas id="particles"></canvas>
-  <div class="hero-content">
-    <div class="hero-logo-wrap">
-      <img src="Logo.png" alt="InnoTech AI Club" class="hero-logo">
-    </div>
-    <p class="hero-pre">Club InnoTech AI — FPSB × Université Chouaib Doukkali</p>
-    <h1 class="hero-title">ROBOTICS<br><span class="neon">DAY</span></h1>
-    <p class="hero-sub">1ère Compétition de Robotique — Robot Suiveur de Ligne</p>
-    <div class="hero-meta">
-      <div class="meta-badge"><span class="meta-icon">📅</span><div><strong>19 MAI 2026</strong><small>Année univ. 2025/2026</small></div></div>
-      <div class="meta-badge"><span class="meta-icon">📍</span><div><strong>Complexe Culturel</strong><small>Abdelhak El Kadiri — El Jadida</small></div></div>
-      <div class="meta-badge"><span class="meta-icon">🏆</span><div><strong>Compétition Ouverte</strong><small>Universités marocaines</small></div></div>
-    </div>
-    <div class="hero-cta">
-      <a href="#inscription" class="btn-primary">Inscrivez votre équipe</a>
-      <a href="#competition" class="btn-ghost">Découvrir</a>
-    </div>
-  </div>
-  <div class="hero-scroll"><span></span></div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="section-label">À PROPOS</div>
-    <h2 class="section-title">L'innovation au cœur <span class="neon">de l'université</span></h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>Le Club InnoTech de la Faculté Polydisciplinaire de Sidi Bennour (FPSB) à El Jadida, relevant de l'Université Chouaib Doukkali, organise sa <strong>première compétition de robotique</strong> ouverte aux étudiants des établissements universitaires marocains.</p>
-        <p>Cette initiative s'inscrit dans la vision portée par <strong>Sa Majesté le Roi Mohammed VI</strong>, qui place l'entrepreneuriat et l'innovation au cœur du développement national, en stimulant les jeunes à transformer leurs idées en projets concrets et à impact réel.</p>
-        <p>La compétition a pour ambition de <strong>promouvoir les compétences techniques</strong> en électronique embarquée et en programmation, de développer l'esprit d'équipe et la créativité, et de valoriser la culture de l'innovation au sein de l'écosystème universitaire marocain.</p>
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <img src="Logo.png" alt="InnoTech" class="nav-logo-img">
+        <span class="logo-text">Innotech&amp;<span class="logo-accent">AI</span></span>
       </div>
-      <div class="about-photo-wrap">
-        <div class="about-photo-frame">
-          <img src="Emssemble.jpg" alt="Membres du Club InnoTech" class="about-photo">
-          <div class="photo-badge">Club InnoTech — FPSB</div>
+      <ul class="nav-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#club">Notre Club</a></li>
+        <li><a href="#competition">Compétition</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScGFlAn7qwpjAW5J761lQ00kqQ-7UgZHmB6XEgoWMW5d3Ychw/viewform?usp=header" target="_blank" rel="noopener" class="btn-nav">S'inscrire</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="menu">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#about">À propos</a>
+      <a href="#club">Notre Club</a>
+      <a href="#competition">Compétition</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScGFlAn7qwpjAW5J761lQ00kqQ-7UgZHmB6XEgoWMW5d3Ychw/viewform?usp=header" target="_blank" rel="noopener">S'inscrire</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="particles"></canvas>
+    <div class="hero-content">
+      <div class="hero-logo-wrap">
+        <img src="Logo.png" alt="Innotech&amp;AI" class="hero-logo">
+      </div>
+      <p class="hero-pre">Innotech&amp;AI — Faculté Polydisciplinaire de Sidi Bennour - Université Chouaib Doukkali</p>
+      <h1 class="hero-title">ROBOTICS<br><span class="neon">DAY</span></h1>
+      <p class="hero-sub">1ère Compétition de Robotique — Robot Suiveur de Ligne</p>
+      <div class="hero-meta">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Robotics+Day+2026+%E2%80%94+InnoTech+AI+Club&dates=20260519/20260520&details=1%C3%A8re+Comp%C3%A9tition+de+Robotique+%E2%80%94+Robot+Suiveur+de+Ligne+organis%C3%A9e+par+le+Club+InnoTech+(FPSB)&location=Complexe+Culturel+Abdelhak+El+Kadiri%2C+El+Jadida" target="_blank" rel="noopener" class="meta-badge meta-badge-link"><span class="meta-icon">📅</span>
+          <div><strong>19 MAI 2026</strong><small>Ajouter au calendrier ✚</small></div>
+        </a>
+        <a href="https://maps.app.goo.gl/ygUPrtAm6xuyF1WD7" target="_blank" rel="noopener"
+          class="meta-badge meta-badge-link"><span class="meta-icon">📍</span>
+          <div><strong>Complexe Culturel</strong><small>Abdelhak El Kadiri — El Jadida</small></div>
+        </a>
+        <div class="meta-badge"><span class="meta-icon">🏆</span>
+          <div><strong>Compétition Ouverte</strong><small>Universités marocaines</small></div>
         </div>
       </div>
+      <div class="hero-cta">
+        <a href="#inscription" class="btn-primary">Inscrivez votre équipe</a>
+        <a href="#competition" class="btn-ghost">Découvrir</a>
+      </div>
     </div>
-    <div class="about-stats">
-      <div class="stat-card"><div class="stat-num" data-target="1">0</div><div class="stat-label">1ère Édition</div></div>
-      <div class="stat-card"><div class="stat-num" data-target="5">0</div><div class="stat-label">Max membres/équipe</div></div>
-      <div class="stat-card"><div class="stat-num" data-target="360">0</div><div class="stat-label">cm — Piste</div></div>
-      <div class="stat-card"><div class="stat-num" data-target="100">0</div><div class="stat-label">Points max</div></div>
-    </div>
-  </div>
-</section>
+    <div class="hero-scroll"><span></span></div>
+  </section>
 
-<!-- CLUB SECTION -->
-<section id="club">
-  <div class="container">
-    <div class="section-label">NOTRE CLUB</div>
-    <h2 class="section-title">L'équipe <span class="neon">InnoTech</span></h2>
-    <div class="club-grid">
-      <div class="club-photo-wrap">
-        <div class="club-photo-frame">
-          <img src="Team pic.jpg" alt="Équipe InnoTech AI Club" class="club-photo">
-          <div class="club-photo-overlay">
-            <span>Team InnoTech AI Club</span>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">À PROPOS</div>
+      <h2 class="section-title">L'innovation au cœur <span class="neon">de l'université</span></h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Le Innotech&amp;AI de la Faculté Polydisciplinaire de Sidi Bennour (FPSB) à El Jadida, relevant de
+            l'Université Chouaib Doukkali, organise sa <strong>première compétition de robotique</strong> ouverte aux
+            étudiants des établissements universitaires marocains.</p>
+          <p>Cette initiative s'inscrit dans la vision portée par <strong>Sa Majesté le Roi Mohammed VI</strong>, qui
+            place l'entrepreneuriat et l'innovation au cœur du développement national, en stimulant les jeunes à
+            transformer leurs idées en projets concrets et à impact réel.</p>
+          <p>La compétition a pour ambition de <strong>promouvoir les compétences techniques</strong> en électronique
+            embarquée et en programmation, de développer l'esprit d'équipe et la créativité, et de valoriser la culture
+            de l'innovation au sein de l'écosystème universitaire marocain.</p>
+        </div>
+        <div class="about-photo-wrap">
+          <div class="about-photo-frame">
+            <img src="Emssemble.jpg" alt="Membres d'Innotech&amp;AI" class="about-photo">
+            <div class="photo-badge">Innotech&amp;AI — FPSB</div>
           </div>
         </div>
       </div>
-      <div class="club-text">
-        <div class="club-quote">"</div>
-        <p>Fondé au sein de la FPSB, le Club InnoTech réunit des étudiants passionnés de <strong>technologies embarquées, de robotique et d'intelligence artificielle</strong>. Guidé par des valeurs d'excellence, d'entraide et d'innovation, le club œuvre à développer les compétences pratiques de ses membres tout en favorisant leur épanouissement personnel.</p>
-        <div class="club-values">
-          <div class="club-value"><div class="cv-icon">🚀</div><div><strong>Excellence</strong><p>Standards élevés en tout projet</p></div></div>
-          <div class="club-value"><div class="cv-icon">🤝</div><div><strong>Entraide</strong><p>Apprendre et grandir ensemble</p></div></div>
-          <div class="club-value"><div class="cv-icon">💡</div><div><strong>Innovation</strong><p>Transformer les idées en réalité</p></div></div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num" data-target="1">0</div>
+          <div class="stat-label">1ère Édition</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="5">0</div>
+          <div class="stat-label">Max membres/équipe</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="360">0</div>
+          <div class="stat-label">cm — Piste</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="100">0</div>
+          <div class="stat-label">Points max</div>
+        </div>
+      </div>
+
+      <!-- Carte FPSB -->
+      <div class="about-map">
+        <div class="about-map-header">
+          <span class="map-icon">🏫</span>
+          <div>
+            <strong>Notre Faculté — FPSB</strong>
+            <p>Faculté Polydisciplinaire de Sidi Bennour — Université Chouaib Doukkali</p>
+          </div>
+          <a href="https://maps.app.goo.gl/ygUPrtAm6xuyF1WD7" target="_blank" rel="noopener"
+            class="btn-ghost map-btn">Voir sur Maps ↗</a>
+        </div>
+        <div class="about-map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3337.509395594898!2d-8.490230524318514!3d33.22695587347884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda91fb37ef7ab1b%3A0x8d4708c9742b4b1a!2sFacult%C3%A9%20Polydisciplinaire%20de%20Sidi%20Bennour!5e0!3m2!1sen!2sma!4v1777471303862!5m2!1sen!2sma"
+            width="100%" height="380" style="border:0;border-radius:16px;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- COMPETITION -->
-<section id="competition">
-  <div class="container">
-    <div class="section-label">COMPÉTITION</div>
-    <h2 class="section-title">Détails de <span class="neon">l'épreuve</span></h2>
-    <div class="cards-row">
-      <div class="info-card">
-        <div class="card-icon">🤖</div>
-        <h3>Catégorie</h3>
-        <p>Robot suiveur de ligne avec <strong>Arduino Uno</strong> uniquement. Aucun autre microcontrôleur autorisé.</p>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">👥</div>
-        <h3>Équipes</h3>
-        <p><strong>3 à 5 membres</strong> par équipe. Un capitaine désigné, représentant officiel auprès des juges.</p>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">⚖️</div>
-        <h3>Contraintes</h3>
-        <p>Poids max <strong>2 kg</strong>. Pas de mécanisme extensible. Châssis sans parties saillantes.</p>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🎯</div>
-        <h3>Objectif</h3>
-        <p>Parcourir la piste de <strong>360 × 240 cm</strong> en un minimum de temps avec le maximum de points.</p>
+  <!-- CLUB SECTION -->
+  <section id="club">
+    <div class="container">
+      <div class="section-label">NOTRE CLUB</div>
+      <h2 class="section-title">L'équipe <span class="neon">Innotech&amp;AI</span></h2>
+      <div class="club-grid">
+        <div class="club-photo-wrap">
+          <div class="club-photo-frame">
+            <img src="Team pic.jpg" alt="Équipe Innotech&amp;AI" class="club-photo">
+            <div class="club-photo-overlay">
+              <span>Team Innotech&amp;AI</span>
+            </div>
+          </div>
+        </div>
+        <div class="club-text">
+          <div class="club-quote">"</div>
+          <p>Fondé au sein de la FPSB, le Innotech&amp;AI réunit des étudiants passionnés de <strong>technologies
+              embarquées, de robotique et d'intelligence artificielle</strong>. Guidé par des valeurs d'excellence,
+            d'entraide et d'innovation, le club œuvre à développer les compétences pratiques de ses membres tout en
+            favorisant leur épanouissement personnel.</p>
+          <div class="club-values">
+            <div class="club-value">
+              <div class="cv-icon">🚀</div>
+              <div><strong>Excellence</strong>
+                <p>Standards élevés en tout projet</p>
+              </div>
+            </div>
+            <div class="club-value">
+              <div class="cv-icon">🤝</div>
+              <div><strong>Entraide</strong>
+                <p>Apprendre et grandir ensemble</p>
+              </div>
+            </div>
+            <div class="club-value">
+              <div class="cv-icon">💡</div>
+              <div><strong>Innovation</strong>
+                <p>Transformer les idées en réalité</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="track-section">
-      <h3 class="track-title">La Piste</h3>
-      <div class="track-visual">
-        <canvas id="trackCanvas" width="540" height="360"></canvas>
-      </div>
-      <div class="tech-tips">
-        <div class="tip"><span class="tip-num">01</span><div><strong>Vitesse Adaptative</strong><p>Rapide en ligne droite, lent dans la zone zigzag.</p></div></div>
-        <div class="tip"><span class="tip-num">02</span><div><strong>Contrôle PID</strong><p>Réglage précis des coefficients pour éviter les oscillations.</p></div></div>
-        <div class="tip"><span class="tip-num">03</span><div><strong>Algorithme de Récupération</strong><p>Recherche en spirale pour retrouver le tracé après une perte.</p></div></div>
+  <!-- COMPETITION -->
+  <section id="competition">
+    <div class="container">
+      <div class="section-label">COMPÉTITION</div>
+      <h2 class="section-title">Détails de <span class="neon">l'épreuve</span></h2>
+      <div class="cards-row">
+        <div class="info-card">
+          <div class="card-icon">🤖</div>
+          <h3>Catégorie</h3>
+          <p>Robot suiveur de ligne avec <strong>Arduino Uno</strong> uniquement. Aucun autre microcontrôleur autorisé.
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">👥</div>
+          <h3>Équipes</h3>
+          <p><strong>3 à 5 membres</strong> par équipe. Un capitaine désigné, représentant officiel auprès des juges.
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">⚖️</div>
+          <h3>Contraintes</h3>
+          <p>Poids max <strong>2 kg</strong>. Pas de mécanisme extensible. Châssis sans parties saillantes.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-icon">🎯</div>
+          <h3>Objectif</h3>
+          <p>Parcourir la piste de <strong>360 × 240 cm</strong> en un minimum de temps avec le maximum de points.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
 
 
-<!-- INSCRIPTION -->
-<section id="inscription">
-  <div class="container">
-    <div class="insc-card">
-      <div class="insc-glow"></div>
-      <div class="section-label">INSCRIPTIONS</div>
-      <h2 class="section-title">Prêt à relever le <span class="neon">défi ?</span></h2>
-      <p class="insc-desc">Rejoignez la 1ère compétition de robotique du Club InnoTech. Places limitées — inscrivez votre équipe dès maintenant !</p>
-      <div class="insc-info">
-        <div class="insc-detail"><strong>📅</strong> 19 Mai 2026</div>
-        <div class="insc-detail"><strong>📍</strong> Complexe Culturel Abdelhak El Kadiri, El Jadida</div>
-        <div class="insc-detail"><strong>👥</strong> Équipes de 3 à 5 membres</div>
+  <!-- INSCRIPTION -->
+  <section id="inscription">
+    <div class="container">
+      <div class="insc-card">
+        <div class="insc-glow"></div>
+        <div class="section-label">INSCRIPTIONS</div>
+        <h2 class="section-title">Prêt à relever le <span class="neon">défi ?</span></h2>
+        <p class="insc-desc">Rejoignez la 1ère compétition de robotique d'Innotech&amp;AI. Places limitées — inscrivez
+          votre équipe dès maintenant !</p>
+        <div class="insc-info">
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Robotics+Day+2026+%E2%80%94+InnoTech+AI+Club&dates=20260519/20260520&details=1%C3%A8re+Comp%C3%A9tition+de+Robotique+%E2%80%94+Robot+Suiveur+de+Ligne+organis%C3%A9e+par+le+Club+InnoTech+(FPSB)&location=Complexe+Culturel+Abdelhak+El+Kadiri%2C+El+Jadida" target="_blank" rel="noopener" class="insc-detail insc-detail-link"><strong>📅</strong> 19 Mai 2026 — Ajouter au calendrier ✚</a>
+          <a href="https://maps.app.goo.gl/ygUPrtAm6xuyF1WD7" target="_blank" rel="noopener"
+            class="insc-detail insc-detail-link"><strong>📍</strong> Complexe Culturel Abdelhak El Kadiri, El Jadida</a>
+          <div class="insc-detail"><strong>👥</strong> Équipes de 3 à 5 membres</div>
+          <a href="mailto:club.innotech.01@gmail.com" class="insc-detail insc-detail-link"><strong>✉️</strong>
+            club.innotech.01@gmail.com</a>
+        </div>
+        <div class="insc-actions">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScGFlAn7qwpjAW5J761lQ00kqQ-7UgZHmB6XEgoWMW5d3Ychw/viewform?usp=header"
+            target="_blank" rel="noopener" class="btn-primary btn-large" id="register-btn">📋 Formulaire
+            d'inscription</a>
+          <a href="https://drive.google.com/drive/folders/1ymqlGAYffn3wsVIy5Ku5-z_7mVDpVVF6?usp=sharing" target="_blank"
+            rel="noopener" class="btn-ghost btn-large">📄 Cahier des charges</a>
+        </div>
       </div>
-      <a href="#" class="btn-primary btn-large" id="register-btn">📋 Formulaire d'inscription</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer id="footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <img src="Logo.png" alt="InnoTech" class="footer-logo-img">
-        <span>InnoTech <span class="logo-accent">AI Club</span></span>
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img src="Logo.png" alt="InnoTech" class="footer-logo-img">
+          <span>Innotech&amp;<span class="logo-accent">AI</span></span>
+        </div>
+        <p>Faculté Polydisciplinaire de Sidi Bennour — Université Chouaib Doukkali</p>
+        <p><a href="mailto:club.innotech.01@gmail.com" class="footer-email">✉️ club.innotech.01@gmail.com</a></p>
+        <p class="footer-copy">© 2026 Innotech&amp;AI.</p>
       </div>
-      <p>Faculté Polydisciplinaire de Sidi Bennour — Université Chouaib Doukkali</p>
-      <p class="footer-copy">© 2026 Club InnoTech. Tous droits réservés.</p>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script src="main.js"></script>
+  <script src="main.js"></script>
 </body>
+
 </html>

@@ -172,6 +172,21 @@ section{padding:100px 0}
 .vc-label{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:8px}
 .victory-case p{color:var(--text-dim);font-size:.9rem}
 
+/* Map badge clickable */
+.meta-badge-link{cursor:pointer;transition:all .25s}
+.meta-badge-link:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);box-shadow:0 0 18px rgba(0,255,136,0.2)}
+
+/* About map */
+.about-map{margin-top:48px;background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.about-map-header{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--border)}
+.map-icon{font-size:1.5rem;flex-shrink:0}
+.about-map-header div{flex:1}
+.about-map-header strong{display:block;color:var(--text);font-size:1rem;margin-bottom:2px}
+.about-map-header p{color:var(--text-dim);font-size:.85rem;margin:0}
+.map-btn{padding:8px 18px;font-size:.82rem;white-space:nowrap}
+.about-map-frame{line-height:0}
+.about-map-frame iframe{display:block;width:100%;border-radius:0 0 20px 20px}
+
 /* ============================
    INSCRIPTION
    ============================ */
@@ -182,6 +197,11 @@ section{padding:100px 0}
 .insc-info{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-bottom:40px}
 .insc-detail{background:var(--card2);border:1px solid var(--border);padding:12px 24px;border-radius:50px;color:var(--text-dim);font-size:.92rem}
 .btn-large{font-size:1.1rem;padding:18px 48px}
+.insc-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.insc-detail-link{cursor:pointer;transition:all .2s}
+.insc-detail-link:hover{border-color:var(--green);color:var(--green)}
+.footer-email{color:var(--green);transition:opacity .2s}
+.footer-email:hover{opacity:.7}
 
 /* ============================
    FOOTER
